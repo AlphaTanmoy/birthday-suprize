@@ -1728,3 +1728,146 @@ img {
     padding: 12px;
   }
 }
+
+.memory-page-card {
+  position: relative;
+  overflow: hidden;
+}
+
+.memory-heading {
+  width: 100%;
+  text-align: center;
+}
+
+.memory-counter {
+  margin-top: 20px;
+  color: var(--red);
+  font-size: 12px;
+  font-weight: 900;
+  letter-spacing: 2px;
+}
+
+.memory-progress {
+  display: flex;
+  width: 180px;
+  gap: 7px;
+  margin: 12px auto 20px;
+}
+
+.memory-progress-item {
+  flex: 1;
+  height: 5px;
+  border-radius: 10px;
+  background: #f1dada;
+  transition: background 0.3s ease;
+}
+
+.memory-progress-item.active {
+  background: var(--red);
+}
+
+.memory-stage {
+  width: 100%;
+  min-height: 330px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.memory-slide {
+  width: 100%;
+  max-width: 340px;
+  text-align: center;
+}
+
+.memory-photo-frame {
+  padding: 12px 12px 35px;
+  background: white;
+  border: 1px solid #f1dddd;
+  box-shadow: 0 8px 25px rgba(120, 19, 45, 0.15);
+  transform: rotate(-1deg);
+}
+
+.memory-photo {
+  width: 100%;
+  height: 250px;
+  overflow: hidden;
+  border-radius: 3px;
+  background: #fff1f1;
+}
+
+.memory-photo img,
+.memory-photo .media-display-image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.memory-date {
+  margin-top: 18px;
+  color: var(--red);
+  font-family: "Playfair Display", serif;
+  font-size: 17px;
+  font-weight: 700;
+}
+
+.memory-caption {
+  margin-top: 6px;
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+.memory-bottom-note {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 8px;
+  margin-top: 15px;
+  color: var(--soft-red);
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.memory-finished {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 18px;
+  text-align: center;
+  padding: 45px 10px 25px;
+}
+
+.memory-finished-icon {
+  color: var(--red);
+}
+
+@media (max-width: 600px) {
+  .memory-stage {
+    min-height: 300px;
+  }
+
+  .memory-slide {
+    max-width: 280px;
+  }
+
+  .memory-photo {
+    height: 210px;
+  }
+}
+.memory-photo-image {
+  display: block;
+  width: 100%;
+  height: 250px;
+  object-fit: cover;
+  border-radius: 4px;
+}
+
+.memory-photo-frame {
+  width: 100%;
+  padding: 12px 12px 35px;
+  background: white;
+  border: 1px solid #f1dddd;
+  box-shadow: 0 8px 25px rgba(120, 19, 45, 0.15);
+  transform: rotate(-1deg);
+}

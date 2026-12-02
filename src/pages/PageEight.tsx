@@ -1,11 +1,13 @@
+
 "use client";
 
 import { useState } from "react";
 import { AnimatePresence, motion } from "motion/react";
 import { Heart, Sparkles, Trophy } from "lucide-react";
+
 import AnimatedButton from "@/components/AnimatedButton";
-import { quizQuestions } from "@/data/quiz";
 import MediaDisplay from "@/components/MediaDisplay";
+import { quizQuestions } from "@/data/quiz";
 
 interface PageEightProps {
   onNext: () => void;
@@ -43,6 +45,27 @@ export default function PageEight({ onNext }: PageEightProps) {
 
   const selectedCorrect =
     selectedAnswer === question?.correctAnswer;
+
+  // Result messages based on score
+  const getResultMessage = () => {
+    if (correctCount >= 3) {
+      return {
+        title: "WOW! YOU KNOW YOURSELF SO WELL! 🥳",
+        message:
+          "Look at you! Almost a perfect score! You're absolutely amazing, and you deserve all the happiness in the world! ❤️",
+        emoji: "🏆",
+      };
+    }
+
+    return {
+      title: "AWWW, THAT WAS CUTE! 🥰",
+      message:
+        "Looks like you need to know yourself a little better! 😂 But don't worry, you're still the most special birthday star! 💖",
+      emoji: "💕",
+    };
+  };
+
+  const result = getResultMessage();
 
   return (
     <main className="main-container">
@@ -85,12 +108,14 @@ export default function PageEight({ onNext }: PageEightProps) {
               <motion.div
                 className="quiz-progress-fill"
                 animate={{
-                  width: `${((currentQuestion + 1) / quizQuestions.length) * 100}%`,
+                  width: `${
+                    ((currentQuestion + 1) / quizQuestions.length) * 100
+                  }%`,
                 }}
               />
             </div>
 
-            {/* Question */}
+            {/* Question and answer options */}
             <motion.div
               key={question.id}
               className="quiz-question-container"
@@ -111,16 +136,21 @@ export default function PageEight({ onNext }: PageEightProps) {
                     <motion.button
                       key={index}
                       type="button"
-                      className={`quiz-option ${selectedAnswer !== null && isCorrectOption
+                      className={`quiz-option ${
+                        selectedAnswer !== null && isCorrectOption
                           ? "quiz-option-correct"
                           : isSelected
                             ? "quiz-option-wrong"
                             : ""
-                        }`}
+                      }`}
                       onClick={() => handleAnswer(index)}
                       disabled={selectedAnswer !== null}
-                      whileHover={selectedAnswer === null ? { scale: 1.03 } : {}}
-                      whileTap={selectedAnswer === null ? { scale: 0.97 } : {}}
+                      whileHover={
+                        selectedAnswer === null ? { scale: 1.03 } : {}
+                      }
+                      whileTap={
+                        selectedAnswer === null ? { scale: 0.97 } : {}
+                      }
                     >
                       <span className="quiz-option-letter">
                         {String.fromCharCode(65 + index)}
@@ -141,13 +171,15 @@ export default function PageEight({ onNext }: PageEightProps) {
               </div>
             </motion.div>
 
+            {/* Correct / Wrong GIF feedback */}
             <AnimatePresence>
               {selectedAnswer !== null && (
                 <motion.div
-                  className={`quiz-feedback ${selectedCorrect
-                    ? "quiz-feedback-success"
-                    : "quiz-feedback-error"
-                    }`}
+                  className={`quiz-feedback ${
+                    selectedCorrect
+                      ? "quiz-feedback-success"
+                      : "quiz-feedback-error"
+                  }`}
                   initial={{ opacity: 0, y: 20, scale: 0.7 }}
                   animate={{ opacity: 1, y: 0, scale: 1 }}
                   exit={{ opacity: 0, y: 15, scale: 0.7 }}
@@ -180,7 +212,6 @@ export default function PageEight({ onNext }: PageEightProps) {
               )}
             </AnimatePresence>
 
-
             {selectedAnswer !== null && (
               <AnimatedButton onClick={handleNextQuestion}>
                 {currentQuestion === quizQuestions.length - 1
@@ -190,15 +221,17 @@ export default function PageEight({ onNext }: PageEightProps) {
             )}
           </>
         ) : (
+          /* Final quiz result */
           <motion.div
             className="quiz-result"
             initial={{ opacity: 0, scale: 0.8 }}
             animate={{ opacity: 1, scale: 1 }}
+            transition={{ duration: 0.5 }}
           >
             <Trophy size={55} className="quiz-trophy" />
 
             <h2 className="quiz-result-title">
-              You Did It! 🎉
+              {result.title}
             </h2>
 
             <p className="quiz-result-score">
@@ -206,9 +239,7 @@ export default function PageEight({ onNext }: PageEightProps) {
             </p>
 
             <p className="quiz-result-message">
-              {correctCount === quizQuestions.length
-                ? "Perfect score! You're absolutely amazing! ❤️"
-                : "No matter the score, you're still the birthday star! 💖"}
+              {result.message}
             </p>
 
             <p className="quiz-result-note">

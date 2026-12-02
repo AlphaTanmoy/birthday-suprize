@@ -3,231 +3,164 @@
 
 import { useEffect, useState } from "react";
 import { AnimatePresence, motion } from "motion/react";
-import { Gift as GiftIcon, Sparkles, X } from "lucide-react";
+import { Heart, Sparkles } from "lucide-react";
 
 import AnimatedButton from "@/components/AnimatedButton";
 import MediaDisplay from "@/components/MediaDisplay";
-import { gifts } from "@/data/gifts";
+import { memories } from "@/data/memories";
 
 interface PageFourProps {
-    onNext: () => void;
+  onNext: () => void;
 }
 
-export default function PageFour({
-    onNext,
-}: PageFourProps) {
-    const [openedGifts, setOpenedGifts] = useState<number[]>([]);
-    const [activeGift, setActiveGift] = useState<number | null>(null);
+export default function PageFour({ onNext }: PageFourProps) {
+  const [currentMemory, setCurrentMemory] = useState(0);
+  const [finished, setFinished] = useState(false);
 
-    const selectedGift = gifts.find(
-        (gift) => gift.id === activeGift
-    );
+  useEffect(() => {
+    if (finished) return;
 
-    // Automatically close the popup after 5 seconds
-    useEffect(() => {
-        if (activeGift === null) return;
+    const timer = window.setTimeout(() => {
+      if (currentMemory < memories.length - 1) {
+        setCurrentMemory((previous) => previous + 1);
+      } else {
+        setFinished(true);
+      }
+    }, 4000);
 
-        const timer = window.setTimeout(() => {
-            setActiveGift(null);
-        }, 5000);
+    return () => window.clearTimeout(timer);
+  }, [currentMemory, finished]);
 
-        return () => window.clearTimeout(timer);
-    }, [activeGift]);
+  const memory = memories[currentMemory];
 
-    const openGift = (giftId: number) => {
-        setOpenedGifts((previous) =>
-            previous.includes(giftId)
-                ? previous
-                : [...previous, giftId]
-        );
+  return (
+    <main className="main-container">
+      <motion.section
+        className="surprise-card memory-page-card"
+        initial={{ opacity: 0, y: 30, scale: 0.94 }}
+        animate={{ opacity: 1, y: 0, scale: 1 }}
+        transition={{ duration: 0.6 }}
+      >
+        <span className="decoration decoration-top-left">✿</span>
+        <span className="decoration decoration-top-right">♡</span>
 
-        setActiveGift(giftId);
-    };
+        <div className="card-content">
+          <motion.div
+            className="memory-heading"
+            initial={{ opacity: 0, y: -15 }}
+            animate={{ opacity: 1, y: 0 }}
+          >
+            <p className="birthday-eyebrow">A LITTLE JOURNEY THROUGH TIME</p>
 
-    const allGiftsOpened = openedGifts.length === gifts.length;
+            <h1 className="heading">
+              Our Time Together ❤️
+            </h1>
 
-    return (
-        <main className="main-container">
-            <motion.section
-                className="surprise-card gift-page-card"
-                initial={{ opacity: 0, y: 30, scale: 0.94 }}
-                animate={{ opacity: 1, y: 0, scale: 1 }}
-                transition={{ duration: 0.6 }}
-            >
-                <span className="decoration decoration-top-left">
-                    ✿
-                </span>
+            <p className="message-text">
+              Some moments deserve to be remembered forever...
+            </p>
+          </motion.div>
 
-                <span className="decoration decoration-top-right">
-                    ♡
-                </span>
+          {!finished ? (
+            <>
+              <div className="memory-counter">
+                MEMORY {currentMemory + 1} / {memories.length}
+              </div>
 
-                <div className="card-content">
+              <div className="memory-progress">
+                {memories.map((item, index) => (
+                  <div
+                    key={item.id}
+                    className={`memory-progress-item ${
+                      index <= currentMemory ? "active" : ""
+                    }`}
+                  />
+                ))}
+              </div>
 
-                    <motion.h1
-                        className="heading"
-                        initial={{ opacity: 0, y: -15 }}
-                        animate={{ opacity: 1, y: 0 }}
-                    >
-                        A Little Something For You! 🎁
-                    </motion.h1>
+              <div className="memory-stage">
+                <AnimatePresence mode="wait">
+                  <motion.div
+                    key={memory.id}
+                    className="memory-slide"
+                    initial={{
+                      opacity: 0,
+                      scale: 0.85,
+                      rotate: -3,
+                      y: 25,
+                    }}
+                    animate={{
+                      opacity: 1,
+                      scale: 1,
+                      rotate: 0,
+                      y: 0,
+                    }}
+                    exit={{
+                      opacity: 0,
+                      scale: 0.9,
+                      rotate: 3,
+                      y: -20,
+                    }}
+                    transition={{ duration: 0.65 }}
+                  >
+                    <div className="memory-photo-frame">
+                      <img
+  src={memory.image}
+  alt={memory.caption}
+  className="memory-photo-image"
+/>
+                    </div>
 
-                    <p className="message-text">
-                        Open all three gifts to discover your surprises!
+                    <p className="memory-date">
+                      {memory.date}
                     </p>
 
-                    <div className="gift-progress">
-                        <span>
-                            {openedGifts.length} / 3 Gifts Opened
-                        </span>
+                    <p className="memory-caption">
+                      {memory.caption}
+                    </p>
+                  </motion.div>
+                </AnimatePresence>
+              </div>
 
-                        <div className="gift-progress-track">
-                            <motion.div
-                                className="gift-progress-fill"
-                                animate={{
-                                    width: `${(openedGifts.length / gifts.length) * 100}%`,
-                                }}
-                                transition={{ duration: 0.4 }}
-                            />
-                        </div>
-                    </div>
+              <motion.p
+                className="memory-bottom-note"
+                animate={{ opacity: [0.6, 1, 0.6] }}
+                transition={{ duration: 2, repeat: Infinity }}
+              >
+                <Heart size={15} fill="currentColor" />
+                Making memories, one moment at a time
+                <Heart size={15} fill="currentColor" />
+              </motion.p>
+            </>
+          ) : (
+            <motion.div
+              className="memory-finished"
+              initial={{ opacity: 0, scale: 0.7, y: 20 }}
+              animate={{ opacity: 1, scale: 1, y: 0 }}
+              transition={{
+                type: "spring",
+                stiffness: 160,
+                damping: 15,
+              }}
+            >
+              <Sparkles size={48} className="memory-finished-icon" />
 
-                    <div className="gift-grid">
+              <h2 className="subheading">
+                Beautiful Memories! 💖
+              </h2>
 
-                        {gifts.map((gift, index) => {
-                            const isOpened = openedGifts.includes(gift.id);
+              <p className="message-text">
+                And these are just three of the countless moments
+                worth keeping forever.
+              </p>
 
-                            return (
-                                <motion.button
-                                    key={gift.id}
-                                    type="button"
-                                    className={`gift-box ${isOpened ? "gift-opened" : ""}`}
-                                    onClick={() => openGift(gift.id)}
-                                    whileHover={{ y: -8, scale: 1.05 }}
-                                    whileTap={{ scale: 0.9 }}
-                                    initial={{ opacity: 0, y: 30 }}
-                                    animate={{ opacity: 1, y: 0 }}
-                                    transition={{
-                                        delay: index * 0.15,
-                                        duration: 0.5,
-                                    }}
-                                    aria-label={`Open ${gift.title}`}
-                                >
-                                    {isOpened ? (
-                                        <motion.div
-                                            initial={{ scale: 0 }}
-                                            animate={{ scale: 1 }}
-                                            className="gift-open-icon"
-                                        >
-                                            <MediaDisplay
-                                                src={gift.image}
-                                                alt={gift.title}
-                                                className="gift-box-image"
-                                            />
-                                            <span>Opened!</span>
-                                        </motion.div>
-                                    ) : (
-                                        <>
-                                            <MediaDisplay
-                                                src={gift.image}
-                                                alt={gift.title}
-                                                className="gift-box-image"
-                                            />
-
-                                            <span className="gift-number">
-                                                Gift {gift.id}
-                                            </span>
-                                        </>
-                                    )}
-                                </motion.button>
-                            );
-                        })}
-
-                    </div>
-
-                    <AnimatePresence>
-                        {allGiftsOpened && (
-                            <motion.div
-                                className="all-gifts-message"
-                                initial={{ opacity: 0, scale: 0.8, y: 15 }}
-                                animate={{ opacity: 1, scale: 1, y: 0 }}
-                                exit={{ opacity: 0 }}
-                            >
-                                <p className="subheading">
-                                    Yayy! All surprises unlocked! 💖
-                                </p>
-
-                                <AnimatedButton onClick={onNext}>
-                                    NEXT ❤️
-                                </AnimatedButton>
-                            </motion.div>
-                        )}
-                    </AnimatePresence>
-
-                </div>
-            </motion.section>
-
-            {/* Gift surprise popup */}
-
-            <AnimatePresence>
-                {selectedGift && (
-                    <motion.div
-                        className="gift-modal-overlay"
-                        initial={{ opacity: 0 }}
-                        animate={{ opacity: 1 }}
-                        exit={{ opacity: 0 }}
-                        onClick={() => setActiveGift(null)}
-                    >
-                        <motion.div
-                            className="gift-modal"
-                            initial={{ scale: 0.7, y: 30, opacity: 0 }}
-                            animate={{ scale: 1, y: 0, opacity: 1 }}
-                            exit={{ scale: 0.8, opacity: 0 }}
-                            transition={{
-                                type: "spring",
-                                stiffness: 220,
-                                damping: 20,
-                            }}
-                            onClick={(event) => event.stopPropagation()}
-                            role="dialog"
-                            aria-modal="true"
-                            aria-labelledby="gift-modal-title"
-                        >
-                            <button
-                                type="button"
-                                className="modal-close"
-                                onClick={() => setActiveGift(null)}
-                                aria-label="Close surprise"
-                            >
-                                <X size={22} />
-                            </button>
-
-                            <span className="modal-sparkle">
-                                ✨
-                            </span>
-
-                            <h2 id="gift-modal-title" className="subheading">
-                                {selectedGift.title}
-                            </h2>
-
-                            <div className="gift-reveal-image">
-                                <span className="gift-reveal-emoji">
-                                    {selectedGift.emoji}
-                                </span>
-                            </div>
-
-                            <p className="message-text">
-                                {selectedGift.description}
-                            </p>
-
-                            <p className="modal-timer">
-                                This surprise will close automatically in 5 seconds! ❤️
-                            </p>
-                        </motion.div>
-                    </motion.div>
-                )}
-            </AnimatePresence>
-
-        </main>
-    );
+              <AnimatedButton onClick={onNext}>
+                NEXT ❤️
+              </AnimatedButton>
+            </motion.div>
+          )}
+        </div>
+      </motion.section>
+    </main>
+  );
 }
