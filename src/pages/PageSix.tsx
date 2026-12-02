@@ -1,3 +1,4 @@
+
 "use client";
 
 import { motion } from "motion/react";
@@ -48,11 +49,13 @@ export default function PageSix({ onNext }: PageSixProps) {
             <motion.div
               key={photo.id}
               className="scrapbook-photo"
-              style={{
+              style={{ rotate: photo.rotation }}
+              initial={{ opacity: 0, y: 35, rotate: 0 }}
+              animate={{
+                opacity: 1,
+                y: 0,
                 rotate: photo.rotation,
               }}
-              initial={{ opacity: 0, y: 35, rotate: 0 }}
-              animate={{ opacity: 1, y: 0, rotate: photo.rotation }}
               transition={{
                 duration: 0.5,
                 delay: index * 0.12,
@@ -85,6 +88,26 @@ export default function PageSix({ onNext }: PageSixProps) {
         <AnimatedButton onClick={onNext}>
           NEXT SURPRISE ❤️
         </AnimatedButton>
+
+        {/* Single floating GIF in bottom-right */}
+        <motion.div
+          className="gallery-floating-gif"
+          initial={{ opacity: 0, x: 70, y: 70, scale: 0.5 }}
+          animate={{ opacity: 1, x: 0, y: 0, scale: 1 }}
+          transition={{
+            delay: 0.8,
+            duration: 0.7,
+            type: "spring",
+            stiffness: 120,
+          }}
+        >
+          <MediaDisplay
+            src="/assets/gifs/s11.gif"
+            alt="Cute floating Shinchan animation"
+            className="floating-gif-image"
+          />
+        </motion.div>
+
       </motion.section>
     </main>
   );

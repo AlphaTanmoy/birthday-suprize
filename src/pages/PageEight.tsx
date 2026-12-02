@@ -5,6 +5,7 @@ import { AnimatePresence, motion } from "motion/react";
 import { Heart, Sparkles, Trophy } from "lucide-react";
 import AnimatedButton from "@/components/AnimatedButton";
 import { quizQuestions } from "@/data/quiz";
+import MediaDisplay from "@/components/MediaDisplay";
 
 interface PageEightProps {
   onNext: () => void;
@@ -89,100 +90,96 @@ export default function PageEight({ onNext }: PageEightProps) {
               />
             </div>
 
-            <AnimatePresence mode="wait">
-              <motion.div
-                key={question.id}
-                className="quiz-question-area"
-                initial={{ opacity: 0, x: 25 }}
-                animate={{ opacity: 1, x: 0 }}
-                exit={{ opacity: 0, x: -25 }}
-                transition={{ duration: 0.3 }}
-              >
-                <h2 className="quiz-question">
-                  {question.question}
-                </h2>
+            {/* Question */}
+            <motion.div
+              key={question.id}
+              className="quiz-question-container"
+              initial={{ opacity: 0, x: 30 }}
+              animate={{ opacity: 1, x: 0 }}
+              transition={{ duration: 0.4 }}
+            >
+              <h2 className="quiz-question">
+                {question.question}
+              </h2>
 
-                <div className="quiz-options">
-                  {question.options.map((option, index) => {
-                    const isSelected = selectedAnswer === index;
-                    const isCorrectOption =
-                      index === question.correctAnswer;
+              <div className="quiz-options">
+                {question.options.map((option, index) => {
+                  const isSelected = selectedAnswer === index;
+                  const isCorrectOption = index === question.correctAnswer;
 
-                    let optionClass = "quiz-option";
-
-                    if (selectedAnswer !== null && isSelected) {
-                      optionClass += isCorrectOption
-                        ? " quiz-option-correct"
-                        : " quiz-option-wrong";
-                    }
-
-                    if (
-                      selectedAnswer !== null &&
-                      !isSelected &&
-                      isCorrectOption
-                    ) {
-                      optionClass += " quiz-option-correct";
-                    }
-
-                    return (
-                      <motion.button
-                        key={index}
-                        type="button"
-                        className={optionClass}
-                        onClick={() => handleAnswer(index)}
-                        disabled={selectedAnswer !== null}
-                        whileHover={
-                          selectedAnswer === null
-                            ? { scale: 1.02, x: 4 }
-                            : {}
-                        }
-                        whileTap={
-                          selectedAnswer === null
-                            ? { scale: 0.98 }
-                            : {}
-                        }
-                      >
-                        <span className="quiz-option-letter">
-                          {String.fromCharCode(65 + index)}
-                        </span>
-
-                        <span>{option}</span>
-
-                        {selectedAnswer !== null && isSelected && (
-                          <span className="quiz-option-result">
-                            {isCorrectOption ? "✓" : "✕"}
-                          </span>
-                        )}
-                      </motion.button>
-                    );
-                  })}
-                </div>
-
-                <AnimatePresence>
-                  {selectedAnswer !== null && (
-                    <motion.div
-                      className={`quiz-feedback ${
-                        selectedCorrect
-                          ? "quiz-feedback-success"
-                          : "quiz-feedback-error"
-                      }`}
-                      initial={{ opacity: 0, y: 10 }}
-                      animate={{ opacity: 1, y: 0 }}
+                  return (
+                    <motion.button
+                      key={index}
+                      type="button"
+                      className={`quiz-option ${selectedAnswer !== null && isCorrectOption
+                          ? "quiz-option-correct"
+                          : isSelected
+                            ? "quiz-option-wrong"
+                            : ""
+                        }`}
+                      onClick={() => handleAnswer(index)}
+                      disabled={selectedAnswer !== null}
+                      whileHover={selectedAnswer === null ? { scale: 1.03 } : {}}
+                      whileTap={selectedAnswer === null ? { scale: 0.97 } : {}}
                     >
-                      <span className="quiz-feedback-emoji">
-                        {selectedCorrect ? "🥳" : "🥺"}
+                      <span className="quiz-option-letter">
+                        {String.fromCharCode(65 + index)}
                       </span>
 
-                      <p>
-                        {selectedCorrect
-                          ? question.successMessage
-                          : question.wrongMessage}
-                      </p>
-                    </motion.div>
-                  )}
-                </AnimatePresence>
-              </motion.div>
+                      <span>{option}</span>
+
+                      {selectedAnswer !== null && isCorrectOption && (
+                        <span className="quiz-option-icon">✓</span>
+                      )}
+
+                      {isSelected && !selectedCorrect && (
+                        <span className="quiz-option-icon">✕</span>
+                      )}
+                    </motion.button>
+                  );
+                })}
+              </div>
+            </motion.div>
+
+            <AnimatePresence>
+              {selectedAnswer !== null && (
+                <motion.div
+                  className={`quiz-feedback ${selectedCorrect
+                    ? "quiz-feedback-success"
+                    : "quiz-feedback-error"
+                    }`}
+                  initial={{ opacity: 0, y: 20, scale: 0.7 }}
+                  animate={{ opacity: 1, y: 0, scale: 1 }}
+                  exit={{ opacity: 0, y: 15, scale: 0.7 }}
+                  transition={{
+                    type: "spring",
+                    stiffness: 180,
+                    damping: 15,
+                  }}
+                >
+                  <MediaDisplay
+                    src={
+                      selectedCorrect
+                        ? "/assets/gifs/s8.gif"
+                        : "/assets/gifs/s9.gif"
+                    }
+                    alt={
+                      selectedCorrect
+                        ? "Happy reaction"
+                        : "Wrong answer reaction"
+                    }
+                    className="quiz-reaction-gif"
+                  />
+
+                  <p>
+                    {selectedCorrect
+                      ? question.successMessage
+                      : question.wrongMessage}
+                  </p>
+                </motion.div>
+              )}
             </AnimatePresence>
+
 
             {selectedAnswer !== null && (
               <AnimatedButton onClick={handleNextQuestion}>

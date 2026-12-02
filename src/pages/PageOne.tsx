@@ -55,7 +55,7 @@ export default function PageOne({
             }}
           >
             <MediaDisplay
-              placeholder="🥰"
+              src="/assets/gifs/s1.gif"
               alt="A cute birthday surprise animation"
             />
           </motion.div>

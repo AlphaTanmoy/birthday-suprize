@@ -6,7 +6,10 @@ import { motion } from "motion/react";
 
 import AnimatedButton from "@/components/AnimatedButton";
 import MediaDisplay from "@/components/MediaDisplay";
-import { errorContents, getRandomErrorContent } from "@/data/errorContent";
+import {
+  errorContents,
+  getRandomErrorContent,
+} from "@/data/errorContent";
 
 interface PageTwoProps {
   onTryAgain: () => void;
@@ -39,6 +42,7 @@ export default function PageTwo({
 
         <div className="card-content">
 
+          {/* Random error heading */}
           <motion.h1
             className="heading"
             initial={{ opacity: 0, y: -15 }}
@@ -47,7 +51,9 @@ export default function PageTwo({
             {content.message}
           </motion.h1>
 
+          {/* Random GIF */}
           <motion.div
+            className="error-gif-wrapper"
             initial={{ scale: 0.5, opacity: 0 }}
             animate={{ scale: 1, opacity: 1 }}
             transition={{
@@ -57,11 +63,13 @@ export default function PageTwo({
             }}
           >
             <MediaDisplay
-              placeholder={content.emoji}
-              alt="Funny reaction animation"
+              src={content.gif}
+              alt={content.message}
+              className="error-gif"
             />
           </motion.div>
 
+          {/* Matching subtitle */}
           <p className="subheading">
             {content.subtitle}
           </p>
@@ -70,6 +78,7 @@ export default function PageTwo({
             I think you should try again! ❤️
           </p>
 
+          {/* Try again button */}
           <motion.div
             className="button-group"
             initial={{ opacity: 0, y: 15 }}

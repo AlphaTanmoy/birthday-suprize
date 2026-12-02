@@ -42,8 +42,8 @@ export default function PageThree({
           </motion.p>
 
           <MediaDisplay
-            placeholder="🥰"
-            alt="Excited birthday character"
+            src="/assets/gifs/s10.gif"
+            alt="A cute birthday surprise animation"
           />
 
           <motion.h1

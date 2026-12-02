@@ -1,11 +1,7 @@
 
-"use client";
-
-import Image from "next/image";
-
 interface MediaDisplayProps {
   src?: string;
-  alt?: string;
+  alt: string;
   placeholder?: string;
   className?: string;
   priority?: boolean;
@@ -13,29 +9,20 @@ interface MediaDisplayProps {
 
 export default function MediaDisplay({
   src,
-  alt = "Birthday surprise",
-  placeholder = "🎁",
+  alt,
+  placeholder = "🥰",
   className = "",
-  priority = false,
 }: MediaDisplayProps) {
   return (
     <div className={`media-container ${className}`}>
       {src ? (
-        <Image
+        <img
           src={src}
           alt={alt}
-          fill
-          unoptimized
-          priority={priority}
-          sizes="(max-width: 600px) 240px, 280px"
-          style={{ objectFit: "cover" }}
+          className="media-display-image"
         />
       ) : (
-        <div
-          className="media-placeholder"
-          role="img"
-          aria-label={alt}
-        >
+        <div className="media-placeholder">
           {placeholder}
         </div>
       )}
