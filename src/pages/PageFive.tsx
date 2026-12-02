@@ -43,6 +43,7 @@ export default function PageFive({ onNext }: PageFiveProps) {
           <div className="birthday-photo-frame">
             <div className="birthday-photo-inner">
               <MediaDisplay
+                src="/assets/single/sing3.jpeg"
                 placeholder="🎂"
                 alt="Birthday memory"
                 className="birthday-photo"
