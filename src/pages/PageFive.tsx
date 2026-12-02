@@ -49,7 +49,7 @@ export default function PageFive({ onNext }: PageFiveProps) {
                 className="birthday-photo"
               />
             </div>
-            <span className="photo-caption">A beautiful memory ♡</span>
+            <span className="photo-caption">Puchkiiiii ♡</span>
           </div>
 
           <div className="birthday-message">
