@@ -406,3 +406,783 @@ img {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
+
+.main-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+}
+
+.page-wrapper {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.surprise-card {
+  display: block;
+  width: min(100%, 650px);
+  margin: 0 auto;
+}
+
+.card-content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+}
+
+
+/* ==================================
+   PAGE ONE - WELCOME SCREEN
+================================== */
+
+.page-one-card {
+  min-height: 560px;
+  display: block;
+}
+
+.page-one-card .card-content {
+  gap: 24px;
+}
+
+.curved-heading {
+  color: var(--red);
+  font-size: clamp(21px, 4vw, 29px);
+  font-weight: 900;
+  letter-spacing: 0.3px;
+  transform: rotate(-3deg);
+  max-width: 440px;
+  line-height: 1.5;
+  text-align: center;
+}
+
+.page-one-heading {
+  font-size: clamp(25px, 4vw, 34px);
+  margin-top: 5px;
+}
+
+.page-one-card .media-container {
+  width: min(100%, 250px);
+  border-radius: 50%;
+  border: 4px solid #f2c6c8;
+  box-shadow: 0 8px 25px rgba(165, 30, 59, 0.13);
+}
+
+.page-one-card .media-placeholder {
+  animation: gentle-float 2.5s ease-in-out infinite;
+}
+
+.page-one-card .button-group {
+  margin-top: 8px;
+  gap: 25px;
+}
+
+.page-one-card .primary-button {
+  min-width: 115px;
+}
+
+.page-one-card .secondary-button {
+  min-width: 115px;
+}
+
+@media (max-width: 600px) {
+  .page-one-card {
+    min-height: 500px;
+  }
+
+  .page-one-card .media-container {
+    width: 210px;
+  }
+
+  .curved-heading {
+    font-size: 23px;
+  }
+}
+
+/* ==================================
+   PAGE TWO - ERROR SCREEN
+================================== */
+
+.error-card {
+  min-height: 560px;
+}
+
+.error-card .media-container {
+  width: min(100%, 250px);
+  border-radius: 22px;
+  background: linear-gradient(135deg, #ffe7e5, #f8c9d0);
+  border-color: #eab8bd;
+}
+
+.error-card .heading {
+  font-size: clamp(27px, 5vw, 38px);
+}
+
+.error-card .media-placeholder {
+  animation: heartbeat 1.4s ease-in-out infinite;
+}
+
+/* ==================================
+   PAGE THREE - SECOND QUESTION
+================================== */
+
+.page-three-card {
+  min-height: 560px;
+}
+
+.page-three-card .media-container {
+  width: min(100%, 250px);
+  border-radius: 50%;
+  background: linear-gradient(135deg, #fff0ed, #f8d5df);
+}
+
+.page-three-card .heading {
+  font-size: clamp(26px, 5vw, 37px);
+}
+
+.page-three-card .button-group {
+  gap: 20px;
+}
+
+@media (max-width: 600px) {
+  .error-card,
+  .page-three-card {
+    min-height: 500px;
+  }
+}
+
+/* ==================================
+   PAGE FOUR - GIFT SECTION
+================================== */
+
+.gift-page-card {
+  width: min(100%, 750px);
+  min-height: 570px;
+}
+
+.gift-page-card .card-content {
+  gap: 25px;
+}
+
+.gift-progress {
+  width: min(100%, 360px);
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  color: var(--red);
+  font-weight: 900;
+  font-size: 14px;
+}
+
+.gift-progress-track {
+  height: 9px;
+  width: 100%;
+  border-radius: 20px;
+  background: #f4dfe0;
+  overflow: hidden;
+}
+
+.gift-progress-fill {
+  height: 100%;
+  background: var(--red);
+  border-radius: 20px;
+}
+
+/* Gift boxes */
+
+.gift-box {
+  min-width: 0;
+  aspect-ratio: 1;
+  border: 3px solid #e9bdc2;
+  border-radius: 20px;
+  background: linear-gradient(145deg, #fff0ed, #f4d4da);
+  color: var(--red);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  box-shadow: 0 8px 18px rgba(120, 19, 45, 0.12);
+  transition: background 0.3s ease;
+}
+
+.gift-box:hover {
+  background: linear-gradient(145deg, #fce0e0, #f3c4ce);
+}
+
+.gift-number {
+  font-size: 14px;
+  font-weight: 900;
+}
+
+.gift-opened {
+  background: #f9e8e9;
+  border-style: dashed;
+  border-color: var(--soft-red);
+  cursor: pointer;
+}
+
+.gift-open-icon {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  color: var(--red);
+  font-size: 13px;
+  font-weight: 900;
+}
+
+.all-gifts-message {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 18px;
+}
+
+/* Gift popup */
+
+.gift-modal-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  background: rgba(61, 20, 32, 0.65);
+  backdrop-filter: blur(6px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+
+.gift-modal {
+  position: relative;
+  width: min(100%, 420px);
+  padding: 38px 25px 30px;
+  border-radius: 25px;
+  border: 6px solid #f1d0d0;
+  background: var(--paper);
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.2);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 18px;
+  text-align: center;
+}
+
+.modal-close {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  width: 35px;
+  height: 35px;
+  border: none;
+  border-radius: 50%;
+  background: #f7e1e1;
+  color: var(--red);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.modal-close:hover {
+  background: #f0cccc;
+}
+
+.modal-sparkle {
+  font-size: 30px;
+}
+
+.gift-reveal-image {
+  width: 190px;
+  aspect-ratio: 1;
+  border-radius: 20px;
+  background: linear-gradient(135deg, #fff0ed, #f5d0d9);
+  border: 3px solid #efc9ce;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.gift-reveal-emoji {
+  font-size: 95px;
+  animation: heartbeat 1.5s ease-in-out infinite;
+}
+
+.modal-timer {
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 700;
+}
+
+@media (max-width: 600px) {
+  .gift-page-card {
+    min-height: 520px;
+    padding: 35px 18px;
+  }
+
+  .gift-grid {
+    gap: 10px;
+  }
+
+  .gift-box {
+    border-radius: 14px;
+    gap: 7px;
+  }
+
+  .gift-box svg {
+    width: 38px;
+    height: 38px;
+  }
+
+  .gift-number {
+    font-size: 12px;
+  }
+
+  .gift-modal {
+    padding: 38px 18px 25px;
+  }
+
+  .gift-reveal-image {
+    width: 160px;
+  }
+
+  .gift-reveal-emoji {
+    font-size: 75px;
+  }
+}
+.gift-box-image {
+  width: 100%;
+  max-width: 150px;
+  aspect-ratio: 1;
+  position: relative;
+  margin: 0 auto 12px;
+  overflow: hidden;
+  border-radius: 12px;
+}
+
+.gift-box-image img {
+  object-fit: contain !important;
+  padding: 8px;
+}
+
+/* PAGE 5 - BIRTHDAY MESSAGE */
+
+.birthday-card {
+  position: relative;
+  overflow: hidden;
+  width: min(100%, 720px);
+  padding: 42px 38px;
+}
+
+.birthday-content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+  text-align: center;
+}
+
+.birthday-eyebrow {
+  color: var(--soft-red);
+  font-size: 11px;
+  font-weight: 900;
+  letter-spacing: 3px;
+  margin-bottom: 12px;
+}
+
+.birthday-title {
+  color: var(--red);
+  font-size: clamp(32px, 6vw, 48px);
+  margin-bottom: 8px;
+}
+
+.birthday-subtitle {
+  color: var(--muted);
+  font-family: "Playfair Display", serif;
+  font-size: 17px;
+  font-style: italic;
+  margin-bottom: 25px;
+}
+
+.birthday-photo-frame {
+  width: min(100%, 310px);
+  padding: 12px 12px 30px;
+  background: #fff;
+  border: 1px solid #f0d9d4;
+  box-shadow: 0 7px 20px rgba(120, 19, 45, 0.12);
+  transform: rotate(-2deg);
+  margin: 5px 0 30px;
+}
+
+.birthday-photo-inner {
+  width: 100%;
+}
+
+.birthday-photo {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  border-radius: 4px;
+}
+
+.photo-caption {
+  display: block;
+  color: var(--dark-red);
+  font-family: "Playfair Display", serif;
+  font-size: 14px;
+  font-style: italic;
+  margin-top: 10px;
+}
+
+.birthday-message {
+  width: 100%;
+  max-width: 560px;
+  padding: 22px 24px;
+  background: #fff4f1;
+  border: 1px dashed #e7a9aa;
+  border-radius: 16px;
+  margin-bottom: 20px;
+}
+
+.birthday-paragraph {
+  color: var(--text);
+  font-size: 15px;
+  line-height: 1.8;
+  margin-bottom: 14px;
+}
+
+.birthday-paragraph:last-child {
+  margin-bottom: 0;
+}
+
+.birthday-closing {
+  color: var(--red);
+  font-family: "Playfair Display", serif;
+  font-size: 21px;
+  font-style: italic;
+  margin-bottom: 25px;
+}
+
+.birthday-footer {
+  color: #c18b8f;
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: 3px;
+  margin-top: 22px;
+}
+
+.birthday-decor {
+  position: absolute;
+  color: #d97987;
+  opacity: 0.55;
+  pointer-events: none;
+}
+
+.birthday-decor-one {
+  top: 25px;
+  left: 25px;
+  transform: rotate(-15deg);
+}
+
+.birthday-decor-two {
+  top: 35px;
+  right: 28px;
+  color: #d6a34a;
+}
+
+@media (max-width: 600px) {
+  .birthday-card {
+    padding: 35px 18px;
+  }
+
+  .birthday-message {
+    padding: 18px 15px;
+  }
+
+  .birthday-paragraph {
+    font-size: 14px;
+  }
+
+  .birthday-decor-one {
+    top: 12px;
+    left: 12px;
+  }
+
+  .birthday-decor-two {
+    top: 15px;
+    right: 12px;
+  }
+}
+/* PAGE 6 - SCRAPBOOK GALLERY */
+
+.gallery-page-card {
+  position: relative;
+  width: min(100%, 850px);
+  padding: 42px 35px;
+  overflow: hidden;
+}
+
+.gallery-header {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  margin-bottom: 28px;
+}
+
+.gallery-camera-icon {
+  color: var(--soft-red);
+  margin-bottom: 12px;
+}
+
+.gallery-title {
+  color: var(--red);
+  font-size: clamp(30px, 5vw, 43px);
+  margin-bottom: 8px;
+}
+
+.scrapbook-gallery {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 28px 22px;
+  width: 100%;
+  padding: 12px 5px 25px;
+}
+
+.scrapbook-photo {
+  position: relative;
+  min-width: 0;
+  background: #fff;
+  padding: 10px 10px 14px;
+  box-shadow: 0 6px 17px rgba(80, 30, 30, 0.15);
+  transform-origin: center;
+  cursor: pointer;
+}
+
+.scrapbook-tape {
+  position: absolute;
+  z-index: 2;
+  top: -10px;
+  left: 50%;
+  width: 65px;
+  height: 19px;
+  transform: translateX(-50%) rotate(-4deg);
+  background: rgba(229, 185, 148, 0.65);
+}
+
+.gallery-photo-image {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  overflow: hidden;
+  border-radius: 2px;
+  background: #f9e7e2;
+}
+
+.gallery-photo-image img {
+  object-fit: cover !important;
+}
+
+.scrapbook-caption {
+  color: var(--dark-red);
+  font-family: "Playfair Display", serif;
+  font-size: 12px;
+  font-style: italic;
+  line-height: 1.4;
+  text-align: center;
+  margin-top: 12px;
+  min-height: 32px;
+}
+
+.gallery-bottom-message {
+  color: var(--soft-red);
+  font-family: "Playfair Display", serif;
+  font-style: italic;
+  font-size: 17px;
+  text-align: center;
+  margin: 10px 0 24px;
+}
+
+.gallery-decoration {
+  position: absolute;
+  pointer-events: none;
+  opacity: 0.55;
+}
+
+.gallery-heart {
+  color: var(--soft-red);
+  top: 24px;
+  left: 22px;
+  transform: rotate(-15deg);
+}
+
+.gallery-sparkle {
+  color: #d6a34a;
+  top: 28px;
+  right: 25px;
+}
+
+@media (max-width: 650px) {
+  .gallery-page-card {
+    padding: 35px 16px;
+  }
+
+  .scrapbook-gallery {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 24px 14px;
+  }
+
+  .scrapbook-photo {
+    padding: 7px 7px 11px;
+  }
+
+  .scrapbook-caption {
+    font-size: 11px;
+  }
+
+  .gallery-bottom-message {
+    font-size: 15px;
+  }
+}
+
+@media (max-width: 360px) {
+  .scrapbook-gallery {
+    grid-template-columns: 1fr;
+    max-width: 240px;
+    margin: 0 auto;
+  }
+}
+/* PAGE 7 - REASONS */
+
+.reasons-page-card {
+  position: relative;
+  width: min(100%, 850px);
+  padding: 42px 35px;
+  overflow: hidden;
+}
+
+.reasons-header {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  margin-bottom: 30px;
+}
+
+.reasons-title {
+  color: var(--red);
+  font-size: clamp(29px, 5vw, 43px);
+  margin-bottom: 10px;
+}
+
+.reasons-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+  width: 100%;
+}
+
+.reason-card {
+  position: relative;
+  min-height: 190px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 25px 20px;
+  background: #fff5f2;
+  border: 1px solid #f0d4ce;
+  border-radius: 17px;
+  box-shadow: 0 5px 13px rgba(120, 19, 45, 0.07);
+  transition: box-shadow 0.25s ease;
+}
+
+.reason-card:hover {
+  box-shadow: 0 10px 22px rgba(120, 19, 45, 0.13);
+}
+
+.reason-number {
+  position: absolute;
+  top: 12px;
+  left: 14px;
+  color: #d9a5a4;
+  font-size: 11px;
+  font-weight: 900;
+  letter-spacing: 1px;
+}
+
+.reason-emoji {
+  font-size: 34px;
+  margin-bottom: 9px;
+}
+
+.reason-title {
+  color: var(--dark-red);
+  font-family: "Playfair Display", serif;
+  font-size: 19px;
+  margin-bottom: 9px;
+}
+
+.reason-description {
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.65;
+  max-width: 260px;
+}
+
+.reason-heart {
+  position: absolute;
+  bottom: 12px;
+  right: 13px;
+  color: #d98c98;
+  opacity: 0.65;
+}
+
+.reasons-bottom-message {
+  color: var(--soft-red);
+  font-family: "Playfair Display", serif;
+  font-style: italic;
+  font-size: 17px;
+  text-align: center;
+  margin: 27px 0 22px;
+}
+
+.reasons-decoration {
+  position: absolute;
+  pointer-events: none;
+  opacity: 0.5;
+}
+
+.reasons-decoration-left {
+  top: 22px;
+  left: 22px;
+  color: var(--soft-red);
+}
+
+.reasons-decoration-right {
+  top: 25px;
+  right: 24px;
+  color: #d6a34a;
+}
+
+@media (max-width: 600px) {
+  .reasons-page-card {
+    padding: 35px 16px;
+  }
+
+  .reasons-grid {
+    grid-template-columns: 1fr;
+    gap: 14px;
+  }
+
+  .reason-card {
+    min-height: 165px;
+  }
+
+  .reasons-bottom-message {
+    font-size: 15px;
+  }
+}

@@ -1,74 +1,84 @@
 
 "use client";
 
-import { motion } from "motion/react";
+import { useState } from "react";
+
+import PageOne from "@/pages/PageOne";
+import PageTwo from "@/pages/PageTwo";
+import PageThree from "@/pages/PageThree";
+import PageFour from "@/pages/PageFour";
+import PageFive from "@/pages/PageFive";
+import PageSix from "@/pages/PageSix";
+import PageSeven from "@/pages/PageSeven";
+import PageTransition from "@/components/PageTransition";
+
+type PageNumber = 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9;
 
 export default function Home() {
+  const [currentPage, setCurrentPage] =
+    useState<PageNumber>(1);
+
+  const [errorReturnPage, setErrorReturnPage] =
+    useState<1 | 3>(1);
+
+  const navigateToError = (fromPage: 1 | 3) => {
+    setErrorReturnPage(fromPage);
+    setCurrentPage(2);
+  };
+
   return (
-    <main className="main-container">
-      <motion.section
-        className="surprise-card"
-        initial={{ opacity: 0, scale: 0.94, y: 25 }}
-        animate={{ opacity: 1, scale: 1, y: 0 }}
-        transition={{ duration: 0.7, ease: "easeOut" }}
-      >
-        <span className="decoration decoration-top-left">
-          ✿
-        </span>
+    <PageTransition pageKey={`page-${currentPage}`}>
+      {currentPage === 1 && (
+        <PageOne
+          onYes={() => setCurrentPage(3)}
+          onNo={() => navigateToError(1)}
+        />
+      )}
 
-        <span className="decoration decoration-top-right">
-          ♡
-        </span>
+      {currentPage === 2 && (
+        <PageTwo
+          onTryAgain={() =>
+            setCurrentPage(errorReturnPage)
+          }
+        />
+      )}
 
-        <div className="card-content">
-          <motion.h1
-            className="heading"
-            initial={{ opacity: 0, y: -15 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.3 }}
-          >
-            Something Special For You!
-          </motion.h1>
+      {currentPage === 3 && (
+        <PageThree
+          onYes={() => setCurrentPage(4)}
+          onNo={() => navigateToError(3)}
+        />
+      )}
 
-          <motion.div
-            className="media-container"
-            initial={{ scale: 0.8, opacity: 0 }}
-            animate={{ scale: 1, opacity: 1 }}
-            transition={{ delay: 0.5, duration: 0.5 }}
-          >
-            <div className="media-placeholder">
-              🎁
+      {currentPage === 4 && (
+        <PageFour
+          onNext={() => setCurrentPage(5)}
+        />
+      )}
+
+      {currentPage === 5 && (
+        <PageFive onNext={() => setCurrentPage(6)} />
+      )}
+
+      {currentPage === 6 && (
+        <PageSix onNext={() => setCurrentPage(7)} />
+      )}
+
+      {currentPage === 7 && (
+        <PageSeven onNext={() => setCurrentPage(8)} />
+      )}
+      {currentPage >= 8 && (
+        <main className="main-container">
+          <section className="surprise-card">
+            <div className="card-content">
+              <h1 className="heading">Coming Soon! ❤️</h1>
+              <p className="message-text">
+                Your next surprise is being prepared.
+              </p>
             </div>
-          </motion.div>
-
-          <motion.p
-            className="subheading"
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            transition={{ delay: 0.7 }}
-          >
-            I have made something for you!
-          </motion.p>
-
-          <p className="message-text">
-            Do you wanna see it?
-          </p>
-
-          <div className="button-group">
-            <button className="primary-button">
-              YES ❤️
-            </button>
-
-            <button className="secondary-button">
-              NO 🙈
-            </button>
-          </div>
-        </div>
-
-        <span className="decoration decoration-bottom">
-          ✨
-        </span>
-      </motion.section>
-    </main>
+          </section>
+        </main>
+      )}
+    </PageTransition>
   );
 }

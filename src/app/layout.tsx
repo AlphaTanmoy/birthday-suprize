@@ -1,5 +1,6 @@
 
 import type { Metadata } from "next";
+import GinghamBackground from "@/components/GinghamBackground";
 import "./globals.css";
 
 export const metadata: Metadata = {
@@ -21,9 +22,10 @@ export default function RootLayout({
   return (
     <html lang="en">
       <body>
-        <div className="gingham-background" />
+        <GinghamBackground />
         {children}
       </body>
     </html>
   );
 }
+
