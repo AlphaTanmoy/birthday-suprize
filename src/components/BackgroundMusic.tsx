@@ -2,7 +2,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { Music, Volume2, VolumeX } from "lucide-react";
+import { Volume2, VolumeX } from "lucide-react";
 
 export default function BackgroundMusic() {
   const audioRef = useRef<HTMLAudioElement>(null);
@@ -10,20 +10,28 @@ export default function BackgroundMusic() {
 
   useEffect(() => {
     const audio = audioRef.current;
-
     if (!audio) return;
 
     audio.volume = 0.35;
 
-    const startMusic = () => {
-      audio.play()
-        .then(() => setIsPlaying(true))
-        .catch(() => setIsPlaying(false));
+    const startMusic = async () => {
+      try {
+        await audio.play();
+        setIsPlaying(true);
+      } catch {
+        setIsPlaying(false);
+      }
     };
 
-    // Browsers require a user interaction before autoplay with sound.
+    // Attempt autoplay immediately
+    startMusic();
+
+    // Retry after the visitor interacts with the website
     const handleFirstInteraction = () => {
-      startMusic();
+      if (audio.paused) {
+        startMusic();
+      }
+
       window.removeEventListener("click", handleFirstInteraction);
       window.removeEventListener("keydown", handleFirstInteraction);
       window.removeEventListener("touchstart", handleFirstInteraction);
@@ -42,7 +50,6 @@ export default function BackgroundMusic() {
 
   const toggleMusic = async () => {
     const audio = audioRef.current;
-
     if (!audio) return;
 
     if (audio.paused) {
@@ -65,21 +72,18 @@ export default function BackgroundMusic() {
         src="/assets/songs/bgSong.mp3"
         loop
         preload="auto"
+        onPlay={() => setIsPlaying(true)}
+        onPause={() => setIsPlaying(false)}
       />
 
       <button
         type="button"
         className="music-toggle"
         onClick={toggleMusic}
-        aria-label={isPlaying ? "Pause background music" : "Play background music"}
+        aria-label={isPlaying ? "Pause music" : "Play music"}
         title={isPlaying ? "Pause music" : "Play music"}
       >
-        {isPlaying ? (
-          <Volume2 size={21} />
-        ) : (
-          <VolumeX size={21} />
-        )}
-
+        {isPlaying ? <Volume2 size={21} /> : <VolumeX size={21} />}
         <span>{isPlaying ? "Music On" : "Music Off"}</span>
       </button>
     </>
