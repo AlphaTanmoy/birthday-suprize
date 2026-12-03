@@ -17,34 +17,33 @@ export default function BackgroundMusic() {
     const startMusic = async () => {
       try {
         await audio.play();
-        setIsPlaying(true);
       } catch {
         setIsPlaying(false);
       }
     };
 
-    // Attempt autoplay immediately
+    // Attempt autoplay when the website loads.
     startMusic();
 
-    // Retry after the visitor interacts with the website
-    const handleFirstInteraction = () => {
+    // Browser fallback: start after the visitor interacts.
+    const handleInteraction = () => {
       if (audio.paused) {
         startMusic();
       }
 
-      window.removeEventListener("click", handleFirstInteraction);
-      window.removeEventListener("keydown", handleFirstInteraction);
-      window.removeEventListener("touchstart", handleFirstInteraction);
+      window.removeEventListener("click", handleInteraction);
+      window.removeEventListener("keydown", handleInteraction);
+      window.removeEventListener("touchstart", handleInteraction);
     };
 
-    window.addEventListener("click", handleFirstInteraction);
-    window.addEventListener("keydown", handleFirstInteraction);
-    window.addEventListener("touchstart", handleFirstInteraction);
+    window.addEventListener("click", handleInteraction);
+    window.addEventListener("keydown", handleInteraction);
+    window.addEventListener("touchstart", handleInteraction);
 
     return () => {
-      window.removeEventListener("click", handleFirstInteraction);
-      window.removeEventListener("keydown", handleFirstInteraction);
-      window.removeEventListener("touchstart", handleFirstInteraction);
+      window.removeEventListener("click", handleInteraction);
+      window.removeEventListener("keydown", handleInteraction);
+      window.removeEventListener("touchstart", handleInteraction);
     };
   }, []);
 
@@ -55,13 +54,11 @@ export default function BackgroundMusic() {
     if (audio.paused) {
       try {
         await audio.play();
-        setIsPlaying(true);
       } catch {
         setIsPlaying(false);
       }
     } else {
       audio.pause();
-      setIsPlaying(false);
     }
   };
 
@@ -81,7 +78,6 @@ export default function BackgroundMusic() {
         className="music-toggle"
         onClick={toggleMusic}
         aria-label={isPlaying ? "Pause music" : "Play music"}
-        title={isPlaying ? "Pause music" : "Play music"}
       >
         {isPlaying ? <Volume2 size={21} /> : <VolumeX size={21} />}
         <span>{isPlaying ? "Music On" : "Music Off"}</span>
