@@ -13,6 +13,7 @@ import PageSeven from "@/pages/PageSeven";
 import PageEight from "@/pages/PageEight";
 import PageNine from "@/pages/PageNine";
 import PageTransition from "@/components/PageTransition";
+import BackgroundMusic from "@/components/BackgroundMusic";
 
 type PageNumber = 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9;
 
@@ -29,8 +30,11 @@ export default function Home() {
   };
 
   return (
-    <PageTransition pageKey={`page-${currentPage}`}>
-      {currentPage === 1 && (
+    <>
+      <BackgroundMusic />
+
+      <PageTransition pageKey={`page-${currentPage}`}>
+        {currentPage === 1 && (
         <PageOne
           onYes={() => setCurrentPage(3)}
           onNo={() => navigateToError(1)}
@@ -71,6 +75,7 @@ export default function Home() {
       {currentPage === 9 && (
         <PageNine onRestart={() => setCurrentPage(1)} />
       )}
-    </PageTransition>
+      </PageTransition>
+    </>
   );
 }

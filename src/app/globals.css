@@ -1871,3 +1871,43 @@ img {
   box-shadow: 0 8px 25px rgba(120, 19, 45, 0.15);
   transform: rotate(-1deg);
 }
+.music-toggle {
+  position: fixed;
+  right: 22px;
+  bottom: 22px;
+  z-index: 9999;
+
+  display: flex;
+  align-items: center;
+  gap: 9px;
+
+  padding: 12px 17px;
+  border: 2px solid #f2d5d0;
+  border-radius: 50px;
+
+  background: #fffdf7;
+  color: #a51e3b;
+
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 800;
+
+  box-shadow: 0 5px 18px rgba(120, 19, 45, 0.15);
+  cursor: pointer;
+
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.music-toggle:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 8px 22px rgba(120, 19, 45, 0.2);
+}
+
+@media (max-width: 600px) {
+  .music-toggle {
+    right: 12px;
+    bottom: 12px;
+    padding: 10px 13px;
+    font-size: 11px;
+  }
+}
